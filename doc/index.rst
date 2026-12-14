@@ -67,9 +67,8 @@ Click a row, then right click it:
 
   * on ``Service Request`` or ``Service Response``: the whole service, the request and the response separated by ``---``;
   * on a field whose type is a message: the fields of this message;
-  * on a field of a basic type, like ``float``: just the name of the type.
-
-  ``View Text`` doesn't work on arrays (see :ref:`Known issues`).
+  * on a field of a basic type, like ``float``: just the name of the type;
+  * on an array, like ``sequence<rcl_interfaces/Parameter>``: the fields of the type of its elements.
 
 * ``Remove message`` removes the service of the selected row: its ``Service Request`` and its ``Service Response``,
   even if a field is selected.
@@ -83,11 +82,3 @@ Click a row, then right click it:
 .. code-block:: console
 
    $ ros2 interface show turtlesim_msgs/srv/Spawn
-
-.. _Known issues:
-
-4. Known issues
----------------
-
-* ``View Text`` on an array field, like ``parameters`` of ``rcl_interfaces/srv/SetParametersAtomically``, opens nothing,
-  and prints ``ModuleNotFoundError: No module named 'sequence<rcl_interfaces'`` in the terminal.
